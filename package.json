@@ -1,0 +1,1 @@
+{"dependencies":{"phaser":"^3.90.0"},"description":"DevCorp V2 — simulador de gestão de empresa de tech. Comece na garagem, cresça até o IPO.","devDependencies":{"@types/node":"^26.6.11","typescript":"5.9","vite":"^6.4.6"},"name":"devcorp-v2","private":true,"scripts":{"build":"tsc -b && vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"0.1.0"}
