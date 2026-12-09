@@ -65,7 +65,34 @@ tinha só ~26 KB porque o Phaser não estava nele.
 - Rebuild verificado: `npm run build` OK, `dist/index.html` sem nenhuma
   referência a jsdelivr/importmap, bundle com Phaser embutido.
 
-**Verificação:** [a preencher após o redeploy — ver seção de status abaixo]
+**Verificação (2026-12-09, após o redeploy):**
+- Causa reproduzida em Chromium real (Playwright, build 1194): a página de teste
+  com o importmap antigo falhou com
+  `REQFAIL: https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.esm.min.js net::ERR_TUNNEL_CONNECTION_FAILED`
+  e o import nunca resolveu (`TIMEOUT: phaser import never resolved`) — o módulo
+  morria sem erro visível e só restava o fundo `#23211d`. O `curl` do shell
+  alcançava o CDN (via proxy), por isso o HTTP 200 enganava.
+- Build novo servido localmente e testado no mesmo Chromium: canvas 1280x800 criado,
+  `Phaser v3.90.0 (WebGL | Web Audio)`, zero page errors, zero requests falhados.
+  Tela inicial vista em screenshot: "DevCorp V2", "Comece na garagem. Cresça com
+  cada entrega.", botão "▶ Começar" — clicado, abriu o escritório "Garagem da
+  DevCorp" com 3 mesas, HUD (Caixa $1.000, Reputação 10, Dia 1, Entregas 0),
+  abas Contratos/Equipe/Escritório/Diário, 8 contratos e o onboarding passo 1/3.
+- Deploy de produção `dpl_8BtDXHnjZZKteysuLeaFA5eMUW1y` (READY) a partir do commit
+  `394ec1a1` do repo, na mesma URL https://devcorp-v2.vercel.app/.
+  Prova de que o ao vivo é o mesmo código verificado localmente: o bundle servido
+  tem o mesmo nome (`assets/index-CNihoD7g.js`) e o mesmo SHA256
+  `5096f33d36674606d8bc21892a6d7c0a95be7758cda68e4197a8ca573c4dfa71` do `dist/` local.
+- Ressalva: o Chromium desta VM não alcança nenhum HTTPS externo (o proxy de saída
+  bloqueia o túnel do navegador), então a confirmação visual final no endereço
+  ao vivo precisa ser feita no navegador do usuário / browser task — o que foi
+  verificado aqui foi o build idêntico, byte a byte, servido pela Vercel.
+- **Git-link automático NÃO configurado:** ligar o projeto existente via MCP falhou
+  com `409 Project "devcorp-v2" already exists` (`create_git_project` não religa
+  projeto existente). O deploy foi feito por `create_deployment` com `gitSource`
+  (GitHub `moraisgabriel16/DevCorp-V2`, main, commit `394ec1a1`). Pushes futuros
+  **não** disparam deploy automático — para ligar, usar o dashboard da Vercel
+  (Project Settings → Git → Connect) ou refazer o deploy via `gitSource`.
 
 ## ⚠️ Pendência: repo GitHub `moraisgabriel16/DevCorp-V2` NÃO existe
 
